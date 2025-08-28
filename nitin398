@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nitesh Mishra | Portfolio</title>
+  <meta name="description" content="Nitesh Mishra — Web Developer. I build visually rich, interactive apps with HTML, CSS, JavaScript, and PHP." />
+  <meta name="author" content="Nitesh Mishra" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <!-- Social preview -->
+  <meta property="og:title" content="Nitesh Mishra | Portfolio" />
+  <meta property="og:description" content="Visually rich, interactive web experiences by Nitesh." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/nitesh-canyon.jpg" />
+  <link rel="icon" href="assets/nitesh-profile.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Nitesh Mishra",
+    "jobTitle":"Web Developer",
+    "url":"https://example.com",
+    "image":"https://example.com/assets/nitesh-profile.jpg",
+    "sameAs":[
+      "https://github.com/nitesh-mishra",
+      "https://www.instagram.com/niteshmishra398?igsh=dmlzZjFudGtieTJ6/in/nitesh-mishra",
+      "https://www.facebook.com/profile.php?id=100015075827790/nitesh_mishra"
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --surface: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-2: #22d3ee;
+      --ring: rgba(14,165,233,.35);
+    }
+    :root.light{
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #06b6d4;
+      --ring: rgba(37,99,235,.25);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img{ max-width:100%; display:block; }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1100px, 92vw); margin-inline:auto; }
+    .section{ padding: 80px 0; }
+    .section.alt{ background: linear-gradient(0deg, rgba(255,255,255,0.03), transparent); }
+
+    .site-header{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0; gap:12px; }
+    .brand{ font-weight:800; letter-spacing:.5px; font-size:1.25rem; }
+    .accent{ color: var(--accent); }
+    nav a{ margin: 0 10px; color: var(--muted); }
+    nav a:hover{ color: var(--text); }
+    .icon-btn{
+      margin-left:8px; padding:8px 10px; border-radius:10px; background: var(--surface);
+      border:1px solid rgba(255,255,255,0.08); color: var(--text); cursor:pointer;
+    }
+    .icon-btn .sun{ display:none; }
+    :root.light .icon-btn .sun{ display:inline; }
+    :root.light .icon-btn .moon{ display:none; }
+
+    /* HERO with your canyon photo */
+    .hero.hero-bg-image{
+      position:relative; overflow:hidden;
+      padding: 140px 0 100px;
+      background: url("assets/nitesh-canyon.jpg") center/cover no-repeat, #0a0f1c;
+      color:#fff;
+    }
+    .hero-bg-image .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.65));
+    }
+    .hero-grid{ position:relative; display:grid; grid-template-columns: 1fr; gap: 36px; align-items:center; z-index:1; }
+    .hero-text .eyebrow{ color: #e2e8f0; opacity:.9; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; }
+    .hero-text h1{ font-size: clamp(2rem, 4.8vw, 3.4rem); line-height:1.15; margin:.3rem 0 1rem; }
+    .hero-text .lead{ font-size:1.05rem; color: #f1f5f9; opacity:.9; max-width: 62ch; }
+    .hero-bg-image .accent{
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cta{ margin-top: 18px; display:flex; gap:12px; flex-wrap: wrap; }
+    .btn{
+      padding: 12px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.18);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+      display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    }
+    .btn.primary{ background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#081018; font-weight:700; box-shadow: 0 8px 24px rgba(14,165,233,.25); }
+    .btn.ghost{ background: rgba(255,255,255,0.08); color: #fff; }
+
+    .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items:start; }
+    .about-card{ background: var(--surface); padding: 18px; border-radius:16px; border:1px solid rgba(255,255,255,.08); }
+    .highlights{ padding-left: 1rem; }
+    .highlights li{ margin: .4rem 0; color: var(--muted); }
+    .highlights strong{ color: var(--text); }
+
+    .skills-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:18px; margin-top: 12px; }
+    .skill{ background: var(--surface); padding: 14px; border-radius:14px; border:1px solid rgba(255,255,255,.08); }
+    .skill-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .bar{ width:100%; height:10px; background: rgba(255,255,255,.06); border-radius:999px; overflow:hidden; }
+    .fill{ display:block; height:100%; width:0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius:999px; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+    .chip{ background: var(--surface); border:1px solid rgba(255,255,255,.08); color: var(--muted); padding:6px 10px; border-radius:999px; font-size:.9rem; }
+
+    .projects-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 14px; }
+    .card{ background: var(--surface); border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .card img{ aspect-ratio: 16/10; object-fit: cover; }
+    .card-body{ padding: 14px; display:flex; flex-direction:column; gap:8px; }
+    .card .stack{ display:flex; gap:8px; flex-wrap:wrap; }
+    .card .stack span{ font-size:.85rem; color: var(--muted); background: rgba(255,255,255,.04); padding:4px 8px; border-radius:999px; }
+    .card .links{ display:flex; gap:12px; margin-top:auto; }
+    .card .links a{ color: var(--accent); }
+
+    .contact-form{ margin-top: 10px; }
+    .field{ display:flex; flex-direction:column; gap:6px; margin-bottom: 12px; }
+    input, textarea{
+      background: var(--surface); color: var(--text);
+      border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px 12px;
+      outline:none; transition: box-shadow .2s ease, border-color .2s ease;
+    }
+    input:focus, textarea:focus{ border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+    .error{ color: #fda4af; min-height: 1em; }
+
+    #confetti-canvas{ position: fixed; inset:0; pointer-events:none; z-index: 60; }
+
+    .site-footer{ padding: 28px 0; border-top: 1px solid rgba(255,255,255,.08); background: rgba(11,18,32,0.85); }
+    .footer-grid{ display:flex; align-items:center; justify-content:space-between; gap: 12px; color: var(--muted); font-size:.95rem; }
+
+    .reveal{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in-view{ opacity:1; transform: translateY(0); }
+    .skill .fill.revealed{ width: var(--w); transition: width 1.2s cubic-bezier(.22,1,.36,1); }
+
+    @media (max-width: 980px){
+      .grid-2{ grid-template-columns: 1fr; }
+      .projects-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px){
+      .nav{ flex-wrap:wrap; }
+      nav a{ margin: 0 6px; }
+      .projects-grid{ grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="brand">Nitesh<span class="accent">.</span></a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+          <span class="sun" aria-hidden="true">☀️</span>
+          <span class="moon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cinematic hero using your canyon/river photo -->
+    <section class="hero hero-bg-image">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Web Developer • UI Enthusiast</p>
+          <h1>Hi, I’m <span class="accent">Nitesh Mishra</span></h1>
+          <p class="lead">
+            I craft delightful, interactive web apps — clean code, smooth animations, and memorable UX.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="assets/resume.pdf" download>Download Resume</a>
+            <a class="btn ghost" href="#projects">View Projects</a>
+          </div>
+          <div class="socials" style="margin-top:14px; display:flex; gap:12px;">
+            <a class="icon-link" href="mailto:niteshmishraportfolio@gmail.com" aria-label="Email" title="Email" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background: var(--surface); border:1px solid rgba(255,255,255,0.08);">✉️</a>
+            <a class="icon-link" href="https://github.com/nitesh-mishra" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background: var(--surface); border:1px solid rgba(255,255,255,0.08);">🐙</a>
+            <a class="icon-link" href="https://www.linkedin.com/in/nitesh-mishra" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background: var(--surface); border:1px solid rgba(255,255,255,0.08);">in</a>
+            <a class="icon-link" href="https://x.com/nitesh_mishra" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background: var(--surface); border:1px solid rgba(255,255,255,0.08);">𝕏</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container grid-2">
+        <div class="reveal">
+          <h2>About</h2>
+          <p>
+            Namaste! Main Varanasi se hoon. I build fast, accessible, and animated web experiences using
+            HTML, CSS, JavaScript, and PHP. I love playful UI touches — confetti, animated backgrounds,
+            and thoughtful micro-interactions that make people smile.
+          </p>
+          <ul class="highlights">
+            <li><strong>Focus:</strong> Frontend architecture, interactive UIs, clean components</li>
+            <li><strong>Values:</strong> Accessibility, performance, maintainability</li>
+            <li><strong>Currently:</strong> Multi-step forms, media players, and interactive explorers</li>
+          </ul>
+        </div>
+        <div class="about-card reveal">
+          <h3>Quick facts</h3>
+          <ul>
+            <li><strong>Location:</strong> Varanasi, India</li>
+            <li><strong>Experience:</strong> Building modern, animated web apps</li>
+            <li><strong>Hobbies:</strong> UI experiments, seasonal themes, sound toggles</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2 class="reveal">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill reveal">
+            <div class="skill-head">
+              <span>HTML</span><span>Expert</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="HTML proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+              <span class="fill" style="--w:95%"></span>
+            </div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head">
+              <span>CSS</span><span>Advanced</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="CSS proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
+              <span class="fill" style="--w:90%"></span>
+            </div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head">
+              <span>JavaScript</span><span>Advanced</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="JavaScript proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
+              <span class="fill" style="--w:88%"></span>
+            </div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head">
+              <span>PHP</span><span>Intermediate</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="PHP proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+              <span class="fill" style="--w:75%"></span>
+            </div>
+          </div>
+          <div class="chips reveal">
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">GSAP</span>
+            <span class="chip">Canvas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="reveal">Projects</h2>
+        <div class="projects-grid">
+          <article class="card reveal">
+            <img src="assets/project-1.jpg" alt="Screenshot of Animated Multi-step Form" />
+            <div class="card-body">
+              <h3>Animated Multi-step Form</h3>
+              <p>Validation, progress, confetti success, and seasonal themes.</p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JS</span>
+              </div>
+              <div class="links">
+                <a href="https://example.com/multistep-form" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a href="https://github.com/nitesh-mishra/multistep-form" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img src="assets/project-2.jpg" alt="Screenshot of Custom Video Player" />
+            <div class="card-body">
+              <h3>Custom Video Player</h3>
+              <p>Keyboard shortcuts, waveform seek, chapters, and captions.</p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JS</span>
+              </div>
+              <div class="links">
+                <a href="https://example.com/custom-player" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a href="https://github.com/nitesh-mishra/custom-video-player" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img src="assets/project-3.jpg" alt="Screenshot of Solar System Explorer" />
+            <div class="card-body">
+              <h3>Solar System Explorer</h3>
+              <p>Orbit animations, info panels, and ambient sound toggle.</p>
+              <div class="stack">
+                <span>Canvas</span><span>JS</span>
+              </div>
+              <div class="links">
+                <a href="https://example.com/solar-explorer" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a href="https://github.com/nitesh-mishra/solar-explorer" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2 class="reveal">Contact</h2>
+        <p class="reveal">Have an idea? Chaliye kuch memorable banate hain.</p>
+        <form id="contact-form" class="contact-form reveal" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Send message</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+        </form>
+        <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> Nitesh Mishra. All rights reserved.</p>
+      <p>Made with ❤️, coffee, and a bit of confetti.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle with memory
+    const root = document.documentElement;
+    (function initTheme(){
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (saved === 'light' || (!saved && prefersLight)) root.classList.add('light');
+    })();
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.classList.toggle('light');
+      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for reveals + skill bars
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          if (entry.target.classList.contains('skill')) {
+            const fill = entry.target.querySelector('.fill');
+            requestAnimationFrame(() => fill.classList.add('revealed'));
+          }
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .skill').forEach(el => io.observe(el));
+
+    // Contact form: validate, mailto, confetti, localStorage save
+    const form = document.getElementById('contact-form');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      clearErrors();
+      let valid = true;
+      if (!name) setError('name', 'Please enter your name.'), valid = false;
+      if (!emailRe.test(email)) setError('email', 'Please enter a valid email.'), valid = false;
+      if (message.length < 10) setError('message', 'Message should be at least 10 characters.'), valid = false;
+      if (!valid) return;
+
+      // Save to localStorage (simple log)
+      try {
+        const logs = JSON.parse(localStorage.getItem('messages') || '[]');
+        logs.push({ name, email, message, at: new Date().toISOString() });
+        localStorage.setItem('messages', JSON.stringify(logs));
+      } catch {}
+
+      // Mailto (update if you change your email)
+      const to = 'niteshmishraportfolio@gmail.com';
+      const subject = encodeURIComponent(`New message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+      // Confetti celebration
+      confettiBurst();
+
+      // Reset form
+      form.reset();
+    });
+
+    form.addEventListener('reset', clearErrors);
+
+    function setError(fieldId, msg){
+      const field = form.querySelector('#' + fieldId);
+      field.setAttribute('aria-invalid', 'true');
+      field.nextElementSibling.textContent = msg;
+    }
+    function clearErrors(){
+      form.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+      form.querySelectorAll('.error').forEach(e => e.textContent = '');
+    }
+
+    // Simple confetti on canvas
+    function confettiBurst(){
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [], frame;
+
+      function resize(){
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize, { once: true });
+
+      const colors = ['#fde047', '#60a5fa', '#34d399', '#f472b6', '#f97316', '#22d3ee'];
+      const N = 180;
+      for (let i=0;i<N;i++){
+        particles.push({
+          x: Math.random()*w,
+          y: -20 - Math.random()*h*0.3,
+          r: 4 + Math.random()*4,
+          c: colors[(Math.random()*colors.length)|0],
+          vx: -2 + Math.random()*4,
+          vy: 2 + Math.random()*2,
+          a: Math.random()*Math.PI,
+          va: -.2 + Math.random()*0.4,
+          g: 0.05 + Math.random()*0.08
+        });
+      }
+
+      const tEnd = performance.now() + 1800;
+      (function loop(){
+        frame = requestAnimationFrame(loop);
+        ctx.clearRect(0,0,w,h);
+        particles.forEach(p=>{
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.a);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+          ctx.restore();
+        });
+        particles = particles.filter(p => p.y < h + 40);
+        if (performance.now() > tEnd && particles.length === 0) {
+          cancelAnimationFrame(frame);
+          ctx.clearRect(0,0,w,h);
+        }
+      })();
+    }
+
+    // Accessibility: focus outline for keyboard users only
+    function handleFirstTab(e){
+      if (e.key === 'Tab'){
+        document.body.classList.add('user-is-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab, { once: true });
+  </script>
+</body>
+</html>
